@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Door Designs: Fiber, Turkish, Malaysian, PVC and More | Al Umer Doors Bhalwal</title>
+    <meta
+      name="description"
+      content="Browse 100+ door designs by Al Umer Doors, Bhalwal: fiber EW series, Turkish, Malaysian, ZRK, melamine and PVC doors, plus beading and frames. Order on WhatsApp."
+    />
+    <meta name="keywords" content="fiber door designs, Turkish door design, melamine door, ZRK door, Malaysian door, PVC door, beading design, fiber frame, doors Bhalwal, Al Umer Doors" />
+    <meta name="theme-color" content="#1b56a5" />
+    <link rel="canonical" href="https://alumerdoors.com/doors.html" />
+    <link rel="icon" href="logo.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Door Designs | Al Umer Doors" />
+    <meta property="og:description" content="100+ door designs, beading and frames. Order on WhatsApp." />
+    <meta property="og:url" content="https://alumerdoors.com/doors.html" />
+    <meta property="og:image" content="https://alumerdoors.com/hero.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-p="doors">
+    <!-- =====================================
+     NAVBAR (built by script.js)
+===================================== -->
+    <header id="nav"></header>
+    <main>
+      <!-- =====================================
+     PAGE BANNER
+===================================== -->
+      <div class="bn">
+        <div class="w">
+          <h1 class="up">Door Designs</h1>
+          <p class="up" style="--d: 0.2s">Pick a design, tap Order Now and we will take it from there.</p>
+        </div>
+      </div>
+      <!-- =====================================
+     FILTERS + SEARCH + DESIGN GRID
+===================================== -->
+      <section>
+        <div class="w">
+          <div class="tl">
+            <div class="fl">
+              <button class="on" data-f="all">All</button>
+              <button data-f="fiber">Fiber</button>
+              <button data-f="turkish">Turkish</button>
+              <button data-f="malaysian">Malaysian</button>
+              <button data-f="zrk">ZRK</button>
+              <button data-f="melamine">Melamine</button>
+              <button data-f="pvc">PVC</button>
+              <button data-f="beading">Beading</button>
+              <button data-f="frame">Fiber Frame</button>
+            </div>
+            <input
+              id="q"
+              type="search"
+              placeholder="Search design e.g. EW-016"
+              aria-label="Search design name"
+            />
+          </div>
+          <p id="n" style="color: #5d6b7c; margin-bottom: 18px"></p>
+          <div class="g4" id="grid"></div>
+          <p class="em" id="em">No design found. Try another number.</p>
+        </div>
+      </section>
+      <!-- =====================================
+     CALL TO ACTION
+===================================== -->
+      <section class="cta">
+        <div class="w">
+          <h2>Need Help Choosing?</h2>
+          <p>Message us your door size and we will suggest the right design.</p>
+          <a class="btn b-g" data-wa="Hi! I need help choosing a door.">Chat on WhatsApp</a>
+        </div>
+      </section>
+    </main>
+    <!-- =====================================
+     FOOTER (built by script.js)
+===================================== -->
+    <footer class="ft" id="foot"></footer>
+    <script src="script.js"></script>
+    <script>
+      // ===== DESIGN LISTS: change these numbers when you add more designs =====
+      // Image names: ew010.png (fiber), tk1.png (Turkish), ml1.png (melamine), mz1.png (Malaysian + ZRK),
+      // pvc1.png, bd1.png (beading), ff1.png (fiber frame)
+      const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+      const p3 = (n) => String(n).padStart(3, "0");
+
+      const FIBER_EXTRA = 30; // extra fiber designs: EW-077 onward. Change this number to add more.
+      const FIBER = [
+        10, 12, 14, 15, 16, 17, 18, 21, 22,
+        ...range(23, 30),
+        ...range(32, 35),
+        ...range(37, 47),
+        53,
+        ...range(55, 73),
+        ...range(77, 76 + FIBER_EXTRA),
+      ];
+      const TURKISH = 9; // tk1.png ... tk9.png
+      const MELAMINE = 1; // ml1.png
+      const MALAYSIAN_ZRK = 1; // mz1.png (same design shows under Malaysian and ZRK)
+      const PVC = 3; // pvc1.png ... pvc3.png
+      const BEADING = 6; // bd1.png ... bd6.png
+      const FRAMES = 3; // ff1.png ... ff3.png
+
+      const items = [];
+      FIBER.forEach((n) => items.push({ t: "fiber", s: `ew${p3(n)}.png`, c: `EW-${p3(n)}` }));
+      for (let i = 1; i <= TURKISH; i++) items.push({ t: "turkish", s: `tk${i}.png`, c: `Turkish ${i}` });
+      for (let i = 1; i <= MELAMINE; i++) items.push({ t: "melamine", s: `ml${i}.png`, c: `Melamine ${i}` });
+      for (let i = 1; i <= MALAYSIAN_ZRK; i++)
+        items.push({ t: "malaysian zrk", s: `mz${i}.png`, c: `Malaysian / ZRK ${i}` });
+      for (let i = 1; i <= PVC; i++) items.push({ t: "pvc", s: `pvc${i}.png`, c: `PVC ${i}` });
+      for (let i = 1; i <= BEADING; i++) items.push({ t: "beading", s: `bd${i}.png`, c: `Beading ${i}` });
+      for (let i = 1; i <= FRAMES; i++) items.push({ t: "frame", s: `ff${i}.png`, c: `Fiber Frame ${i}` });
+      const W = (x) => L("Hi! I want to buy " + x.c + "."),
+        g = $("#grid");
+      // ===== BUILD ONE CARD PER DESIGN =====
+      g.innerHTML = items
+        .map(
+          (x, k) => `
+  <div class="cd art" data-t="${x.t}" data-c="${x.c.toLowerCase()}">
+    <div class="iw" data-k="${k}">
+      <img src="${x.s}" alt="${x.c} door design - Al Umer Doors Bhalwal" loading="lazy" onerror="this.style.opacity=0">
+    </div>
+    <div class="tx">
+      <h3>${x.c}</h3>
+      <a class="btn b-g" target="_blank" rel="noopener" href="${W(x)}"><i class="fa-brands fa-whatsapp"></i> Order Now</a>
+    </div>
+  </div>`,
+        )
+        .join("");
+      // ===== FILTER CHIPS + DESIGN SEARCH =====
+      const cs = $$(".art");
+      let f = "all",
+        q = "",
+        vis = [];
+      function ap() {
+        vis = [];
+        cs.forEach((c, k) => {
+          const ok = (f == "all" || c.dataset.t.split(" ").includes(f)) && c.dataset.c.includes(q);
+          c.style.display = ok ? "" : "none";
+          if (ok) vis.push(items[k]);
+        });
+        $("#em").style.display = vis.length ? "none" : "block";
+        $("#n").textContent = vis.length + " designs";
+      }
+      $$(".fl button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            f = b.dataset.f;
+            $$(".fl button").forEach((x) => x.classList.toggle("on", x == b));
+            ap();
+          }),
+      );
+      $("#q").oninput = (e) => {
+        q = e.target.value.trim().toLowerCase();
+        ap();
+      };
+      // ===== CLICK A PHOTO TO OPEN THE LIGHTBOX =====
+      g.onclick = (e) => {
+        const w = e.target.closest(".iw");
+        if (!w) return;
+        const x = items[+w.dataset.k];
+        LB(
+          vis.map((v) => ({ s: v.s, c: v.c, w: W(v) })),
+          vis.indexOf(x),
+        );
+      };
+      // ===== OPEN A FILTER FROM A LINK, e.g. doors.html#frame =====
+      const h = location.hash.slice(1);
+      if (["fiber", "turkish", "malaysian", "zrk", "melamine", "pvc", "beading", "frame"].includes(h)) {
+        f = h;
+        $$(".fl button").forEach((x) => x.classList.toggle("on", x.dataset.f == h));
+      }
+      ap();
+      // ===== IF THE LINK #hash CHANGES WHILE ON THIS PAGE, RELOAD SO THE RIGHT FILTER APPLIES =====
+      addEventListener("hashchange", () => location.reload());
+    </script>
+  </body>
+</html>
